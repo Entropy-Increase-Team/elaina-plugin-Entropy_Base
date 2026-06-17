@@ -23,7 +23,7 @@ __plugin_meta__ = {
     "name": "熵增基座",
     "author": "Devin (for lengxi-root)",
     "description": "熵增基座插件，包含洛克王国、三角洲游戏功能插件",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "github": "https://github.com/lengxi-root/elaina-plugins",
     "homepage": "https://github.com/Entropy-Increase-Team",
     "license": "AGPL-3.0",

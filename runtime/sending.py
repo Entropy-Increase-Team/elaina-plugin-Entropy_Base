@@ -281,8 +281,11 @@ async def send_chain(sender, chain, *, event=None, group_id=None, user_id=None):
         elif isinstance(c, AtAll):
             text_parts.append("@全体成员 ")
         elif isinstance(c, At):
-            nm = c.name or (str(c.qq) if c.qq is not None else "")
-            text_parts.append(f"@{nm} " if nm else "")
+            uid = str(c.qq).strip() if c.qq is not None else ""
+            if uid:  # 官机 @ 语法: <@用户id>
+                text_parts.append(f"<@{uid}>")
+            elif c.name:
+                text_parts.append(f"@{c.name} ")
         elif isinstance(c, Image):
             images.append(c.bytes_ if hasattr(c, "bytes_") else c.file)
         elif isinstance(c, Record):
